@@ -1,58 +1,20 @@
+# Datos: no se versionan (el enunciado pide no incluir los datos completos)
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
 
-# =========================
-# DATOS DEL PROYECTO
-# =========================
-data/raw/
-data/processed/
-data/outputs/
+# Salidas generadas
+output/*
+!output/.gitkeep
 
-# Archivos de datos
-*.csv
-*.xlsx
-*.parquet
-*.db
-*.duckdb
+# Credenciales: nunca al repo
+.env
 
-# =========================
-# PYTHON
-# =========================
+# Python / Jupyter
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-
-# Entornos virtuales
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
 .venv/
 venv/
-env/
-
-# =========================
-# JUPYTER
-# =========================
-.ipynb_checkpoints/
-
-# =========================
-# VS CODE
-# =========================
-.vscode/
-
-# =========================
-# SISTEMA OPERATIVO
-# =========================
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# =========================
-# CONFIGURACIONES SENSIBLES
-# =========================
-.env
-.env.*
-!.env.example
-
-# =========================
-# ARCHIVOS TEMPORALES
-# =========================
-*.log
-*.tmp
-*.bak

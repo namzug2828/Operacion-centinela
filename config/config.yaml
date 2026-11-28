@@ -1,0 +1,14 @@
+rutas:
+  datos_raw: data/raw
+  datos_interim: data/interim
+  salida: output
+  diccionario: docs/02_Diccionario_Datos.xlsx
+
+# Supuesto: momento de decisión.
+fecha_corte: "2026-11-30"
+
+# Periodos de análisis (supuestos por confirmar).
+poblacion:
+  inicio_historico: "2026-01-01"
+  inicio_objetivo: "2026-10-01"
+  fin_objetivo: "2026-11-30"
