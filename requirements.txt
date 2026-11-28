@@ -7,3 +7,4 @@ duckdb
 matplotlib
 jupyter
 pytest
+scikit-learn

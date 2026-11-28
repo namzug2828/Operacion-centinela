@@ -1,4 +1,4 @@
-"""Ejecución reproducible desde CSV hasta las tablas analíticas (fase 04)."""
+"""Ejecución reproducible desde CSV hasta el resultado de priorización."""
 import argparse
 import json
 import logging
@@ -8,10 +8,13 @@ from centinela.ingesta import cargar_todo
 from centinela.calidad import limpiar
 from centinela.integracion import construir_tablas, exportar
 from centinela.features import generar_features
+from centinela.scoring import generar_priorizacion, configuracion_scoring
 
 
 def ejecutar(cfg):
     params = parametros_temporales(cfg)
+    if params['corte'] is not None:
+        configuracion_scoring(cfg)
     limpio, calidad = limpiar(cargar_todo(cfg['rutas']['datos_raw']))
     corte = params['corte']
     destino = Path(cfg['rutas']['datos_interim']) / (f'integracion_{corte}' if corte else 'integracion_completa')
@@ -22,6 +25,10 @@ def ejecutar(cfg):
     del limpio
     if corte is not None:
         generar_features(destino, params, float(cfg.get("features", {}).get("tolerancia_tecnica_cantidad", 1e-6)))
+        salida = generar_priorizacion(destino, params, cfg)
+        logging.info("Resultado de priorización: %s", salida)
+    else:
+        logging.info("Corte nulo: no se genera una nueva priorización")
     return destino
 
 

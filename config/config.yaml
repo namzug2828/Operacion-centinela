@@ -15,3 +15,58 @@ poblacion:
 # Tolerancia numérica, no comercial.
 features:
   tolerancia_tecnica_cantidad: 0.000001
+
+# Parámetros experimentales del modelo elegido; no probabilidades de incidencia.
+priorizacion:
+  modelo: hibrido_proceso_condicionado
+  parametros_reglas:
+    gracia_entrega_dias: 7
+    entrega_saturacion_dias: 60
+    gracia_contable_dias: 7
+    contable_saturacion_dias: 30
+    exceso_relativo_saturacion: 0.2
+  niveles:
+  - 0
+  - 5
+  - 20
+  - 40
+  - 65
+  - 101
+  pesos_reglas:
+    n_fac_anulada_saldo_pendiente: 25
+    n_fac_descuadre_contable: 20
+    n_fac_vigente_sin_movimientos: 12
+    n_pos_sobrefacturacion_importe: 30
+    n_pos_cantidad_sobrefacturada: 28
+    n_pos_factura_sin_recepcion_admitida: 25
+    n_pos_sobrerrecepcion: 18
+    n_pos_entrega_vencida_incompleta: 14
+    n_facturas_proveedor_distinto: 15
+    n_facturas_lineas_no_asignables: 15
+    n_fac_descuadre_detalle: 14
+    n_pos_moneda_distinta_linea: 12
+    n_facturas_moneda_distinta: 12
+    n_pos_estado_factura_desconocido: 9
+    n_pos_cuenta_desconocida: 8
+    proveedor_desconocido: 8
+    usuario_desconocido: 6
+    n_fac_con_recontabilizaciones: 5
+    n_fac_con_reversos: 4
+    n_pos_recepcion_no_positiva: 3
+  isolation_forest:
+    semilla: 42
+    n_estimators: 100
+    max_samples: 256
+    min_grupo: 150
+    percentil_alerta: 0.95
+    beta: 0.2
+    limites_edad:
+    - 0
+    - 31
+    - 61
+    - 91
+    - 181
+    - 366
+    - 1000000
+    n_jobs: 2
+    beta_sin_reglas: 0.1
