@@ -46,12 +46,7 @@ def controles_integracion(con) -> pd.DataFrame:
     controles = []
     def control(nombre, sql):
         errores = int(con.execute(sql).fetchall()[0][0])
-    
-        controles.append({
-            "control": nombre,
-            "errores": errores,
-            "ok": errores == 0
-        })
+        controles.append({"control": nombre, "errores": errores, "ok": errores == 0})
     for tabla, fuente, clave in [("posiciones_agg", "s_posiciones", "id_orden, posicion"),
                                  ("facturas_agg", "s_facturas", "id_factura"),
                                  ("ordenes_agg", "s_ordenes", "id_orden")]:

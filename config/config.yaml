@@ -4,11 +4,14 @@ rutas:
   salida: output
   diccionario: docs/02_Diccionario_Datos.xlsx
 
-# Supuesto: momento de decisión.
+# Fecha de corte (momento de decisión). Pendiente de confirmar con el dueño funcional.
 fecha_corte: "2026-11-30"
 
-# Periodos de análisis (supuestos por confirmar).
 poblacion:
   inicio_historico: "2026-01-01"
   inicio_objetivo: "2026-10-01"
   fin_objetivo: "2026-11-30"
+
+# Tolerancia numérica, no comercial.
+features:
+  tolerancia_tecnica_cantidad: 0.000001

@@ -109,33 +109,14 @@ def test_foto_excluye_por_ambas_fechas_de_disponibilidad():
 
 def test_poblacion_parametrizada_y_etiqueta_separada():
     with abrir() as (con, _, _):
-
-        assert con.execute(
-            'SELECT * FROM poblacion ORDER BY id_orden'
-        ).fetchall() == [('O1', 'HISTORICA'), ('O2', 'CANDIDATA')]
-
-        assert con.execute(
-            'SELECT * FROM etiquetas'
-        ).fetchall() == [('O1', 1)]
-
-        # Obtener el esquema y consumir el resultado.
-        cursor = con.execute(
-            'SELECT * FROM ordenes_agg LIMIT 0'
-        )
-
+        assert con.execute('SELECT * FROM poblacion ORDER BY id_orden').fetchall() == [('O1','HISTORICA'),('O2','CANDIDATA')]
+        assert con.execute('SELECT * FROM etiquetas').fetchall() == [('O1',1)]
+        cursor = con.execute('SELECT * FROM ordenes_agg LIMIT 0')
         columnas = [c[0] for c in cursor.description]
         cursor.fetchall()
-
-        # Verificar que no haya etiquetas en los predictores.
         assert 'etiqueta_incidencia' not in columnas
-
     with abrir(config=cfg(inicio='2026-01-01')) as (con, _, _):
-
-        assert con.execute("""
-            SELECT COUNT(*)
-            FROM poblacion
-            WHERE poblacion = 'CANDIDATA'
-        """).fetchall()[0][0] == 2
+        assert con.execute("SELECT COUNT(*) FROM poblacion WHERE poblacion='CANDIDATA'").fetchall()[0][0] == 2
 
 
 def test_multiorden_y_moneda_distinta():
@@ -147,36 +128,14 @@ def test_multiorden_y_moneda_distinta():
 
 
 def test_control_detecta_un_centavo_y_clave_duplicada():
-
-    # Comprobar que los controles detectan diferencias monetarias.
     with abrir() as (con, _, _):
-
-        con.execute("""
-            UPDATE ordenes_agg
-            SET valor_orden = valor_orden + 0.01
-            WHERE id_orden = 'O1'
-        """).fetchall()
-
-        with pytest.raises(
-            ValueError,
-            match='Controles de integración'
-        ):
+        con.execute("UPDATE ordenes_agg SET valor_orden=valor_orden+0.01 WHERE id_orden='O1'").fetchall()
+        with pytest.raises(ValueError,match='Controles de integración'):
             validar(con)
-
-    # Comprobar que se detectan claves primarias duplicadas.
-    datos = _dfs()
-
-    datos['proveedores'] = pd.concat(
-        [datos['proveedores']] * 2,
-        ignore_index=True
-    )
-
-    with pytest.raises(
-        ValueError,
-        match='Clave nula o duplicada'
-    ):
-        with abrir(datos):
-            pass
+    datos=_dfs()
+    datos['proveedores']=pd.concat([datos['proveedores']]*2,ignore_index=True)
+    with pytest.raises(ValueError,match='Clave nula o duplicada'):
+        with abrir(datos): pass
 
 
 def test_exporta_parquet_decimal(tmp_path):

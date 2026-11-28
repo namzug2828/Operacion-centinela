@@ -1,6 +1,6 @@
 # Operación Centinela
 
-**Estado:** integración implementada; ingeniería de variables, priorización y evaluación pendientes. Este README es una base de trabajo, no el entregable definitivo.
+**Estado:** integración e ingeniería de variables implementadas; priorización y evaluación pendientes. Este README es una base de trabajo, no el entregable definitivo.
 
 ## Problema y arquitectura
 
@@ -30,9 +30,13 @@ Para probar otro escenario, copiar y modificar `config/config.yaml`, y ejecutar 
 
 Esquemas de entrada, unicidad y claves nulas, referencias estructurales, granularidad de salida, conservación por clave y conciliación exacta por moneda. Las cantidades usan tolerancia de 1e-6; los importes monetarios usan igualdad decimal. Si falla un control no se exporta una nueva integración. Las diferencias de negocio (por ejemplo cabecera frente a detalle) se conservan para análisis, no se corrigen arbitrariamente.
 
+## Ingeniería de variables
+
+`features.py` reutiliza la lógica del notebook 04 y exporta `exploracion/features_ordenes.parquet`, `resumen_alertas.csv`, `diagnostico_etiquetas.csv` y `supuestos_features.json`. Una fila por orden, alertas positivas y evaluables por separado; NA no equivale a normalidad. `admite_recepcion=1` se usa como proxy de recepción esperada; confirmar con negocio. La equivalencia de neto contable y factura y los estados vigentes son supuestos. La tolerancia técnica de cantidades es configurable; no se han definido pesos ni umbrales comerciales. Con corte nulo solo se genera integración. Las etiquetas permanecen fuera de la matriz; la foto actual no es apta directamente para entrenamiento histórico.
+
 ## Siguiente incremento
 
-Notebook 04: indicadores y EDA. Notebook 05: priorización explicable, evaluación temporal si es viable y comparación con baseline de reglas. Luego automatizar la generación de `resultado_priorizacion.csv` y preparar la presentación. No hay modelo entrenado todavía. El entrenamiento histórico requerirá fotos comparables y revisión de disponibilidad de etiquetas.
+Notebook 05: priorización explicable, evaluación temporal si es viable y comparación con baseline de reglas. Luego automatizar la generación de `resultado_priorizacion.csv` y preparar la presentación. No hay modelo entrenado todavía. El entrenamiento histórico requerirá fotos comparables y revisión de disponibilidad de etiquetas.
 
 ## Uso de IA y validación
 

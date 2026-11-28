@@ -1,4 +1,4 @@
-"""Ejecución reproducible desde CSV hasta las tablas analíticas (fase 03)."""
+"""Ejecución reproducible desde CSV hasta las tablas analíticas (fase 04)."""
 import argparse
 import json
 import logging
@@ -7,6 +7,7 @@ from centinela.config import cargar_config, parametros_temporales
 from centinela.ingesta import cargar_todo
 from centinela.calidad import limpiar
 from centinela.integracion import construir_tablas, exportar
+from centinela.features import generar_features
 
 
 def ejecutar(cfg):
@@ -18,6 +19,9 @@ def ejecutar(cfg):
         exportar(con, destino, controles, conciliacion)
         calidad.to_csv(destino / 'reporte_calidad.csv', index=False)
         (destino / 'parametros.json').write_text(json.dumps(params, default=str, indent=2), encoding='utf-8')
+    del limpio
+    if corte is not None:
+        generar_features(destino, params, float(cfg.get("features", {}).get("tolerancia_tecnica_cantidad", 1e-6)))
     return destino
 
 
