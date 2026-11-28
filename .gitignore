@@ -1,0 +1,58 @@
+
+# =========================
+# DATOS DEL PROYECTO
+# =========================
+data/raw/
+data/processed/
+data/outputs/
+
+# Archivos de datos
+*.csv
+*.xlsx
+*.parquet
+*.db
+*.duckdb
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# =========================
+# JUPYTER
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# VS CODE
+# =========================
+.vscode/
+
+# =========================
+# SISTEMA OPERATIVO
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# CONFIGURACIONES SENSIBLES
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# ARCHIVOS TEMPORALES
+# =========================
+*.log
+*.tmp
+*.bak
